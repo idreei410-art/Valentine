@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Uyngaa 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #00e5ff, #ff7ac8);
+  font-family: "Segoe UI", sans-serif;
+  text-align: center;
+  overflow: hidden;
+  color: white;
+}
+
+h1 {
+  margin-top: 90px;
+  font-size: 2.4em;
+}
+
+.sub {
+  font-size: 1.2em;
+  opacity: 0.9;
+}
+
+.buttons {
+  margin-top: 50px;
+  position: relative;
+}
+
+button {
+  padding: 16px 32px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.2s;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+#yesBtn {
+  background: #ffffff;
+  color: #ff4fa3;
+  font-weight: bold;
+}
+
+#noBtn {
+  background: #ff4fa3;
+  color: white;
+  position: absolute;
+}
+
+.message {
+  margin-top: 40px;
+  font-size: 1.8em;
+  display: none;
+  animation: fade 1s ease forwards;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+.hearts {
+  position: fixed;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Uyngaa 💖</h1>
+<div class="sub">Phobia-аас</div>
+
+<h1>Миний найз охин болох уу?</h1>
+
+<div class="buttons">
+  <button id="yesBtn">Тийм 💘</button>
+  <button id="noBtn">Үгүй 😢</button>
+</div>
+
+<div class="message" id="message">
+  Ofc you were already mine, love :^ 💞
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  message.style.display = "block";
+});
+
+// floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "hearts";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 4000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
